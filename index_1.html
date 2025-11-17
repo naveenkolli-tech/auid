@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Stock Market Basics – Learn the Fundamentals</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple, friendly guide to understanding how the stock market works, key concepts, risks, and common terms." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-soft: #020617;
+      --bg-card: #020617;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.13);
+      --accent-strong: #16a34a;
+      --accent-alt: #38bdf8;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: rgba(148, 163, 184, 0.35);
+      --code-bg: #020617;
+      --radius-lg: 18px;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 50%, #000 100%);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-alt);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 2.5rem;
+    }
+
+    /* HEADER */
+
+    header {
+      padding-top: 1.5rem;
+      padding-bottom: 2rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 20% 20%, #22c55e, #22c55e 40%, #38bdf8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.4), 0 18px 40px rgba(15, 23, 42, 0.95);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #ecfeff;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .brand-name {
+      font-weight: 600;
+      font-size: 0.98rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    .brand-tagline {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      border-radius: 26px;
+      padding: 1.7rem 1.6rem;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.22), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.18), transparent 55%),
+                  var(--bg-card);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 2.1rem;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-pill span {
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #bbf7d0;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.67rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 3.2vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      gap: 1.4rem;
+      align-items: flex-start;
+    }
+
+    .hero-points {
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .hero-points div {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+    }
+
+    .check {
+      margin-top: 0.2rem;
+      width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      color: #bbf7d0;
+    }
+
+    .hero-chart {
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.9);
+      padding: 1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hero-chart-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.7rem;
+      align-items: center;
+    }
+
+    .hero-chart-title {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .hero-chart-pill {
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+    }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 80px;
+      margin-bottom: 0.6rem;
+    }
+
+    .chart-bar {
+      flex: 1;
+      border-radius: 999px;
+      background: linear-gradient(to top, #22c55e, #38bdf8);
+      opacity: 0.8;
+    }
+
+    .chart-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+    }
+
+    /* LAYOUT SECTIONS */
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    section {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.96);
+      padding: 1.3rem 1.25rem 1.3rem;
+    }
+
+    .section-header {
+      margin-bottom: 0.8rem;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #a5b4fc;
+      margin-bottom: 0.2rem;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .two-col {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 0.7rem;
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    ul {
+      padding-left: 1.1rem;
+      margin-top: 0.25rem;
+    }
+
+    li {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .note {
+      margin-top: 0.7rem;
+      font-size: 0.8rem;
+      padding: 0.7rem 0.75rem;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+    }
+
+    /* GLOSSARY */
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.4rem;
+    }
+
+    .term {
+      padding: 0.6rem 0.7rem;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(31, 41, 55, 1);
+    }
+
+    .term-title {
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-bottom: 0.1rem;
+      color: #e5e7eb;
+    }
+
+    .term-body {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* FAQ */
+
+    details {
+      border-radius: 10px;
+      border: 1px solid rgba(31, 41, 55, 1);
+      padding: 0.55rem 0.7rem;
+      background: rgba(15, 23, 42, 0.98);
+      font-size: 0.86rem;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 500;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::before {
+      content: "+";
+      display: inline-block;
+      margin-right: 0.4rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    details[open] summary::before {
+      content: "−";
+    }
+
+    details p {
+      margin-top: 0.45rem;
+    }
+
+    details + details {
+      margin-top: 0.45rem;
+    }
+
+    /* FOOTER */
+
+    footer {
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-top: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-top: 1px solid rgba(31, 41, 55, 1);
+      margin-top: 2rem;
+    }
+
+    footer a {
+      color: var(--accent-alt);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 800px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-card {
+        padding: 1.35rem 1.2rem;
+      }
+      section {
+        padding: 1.05rem 1rem 1.1rem;
+      }
+      .two-col, .glossary-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding-inline: 1.1rem;
+      }
+      .hero-title {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="container">
+      <header>
+        <div class="brand">
+          <div class="brand-logo">$</div>
+          <div class="brand-text">
+            <div class="brand-name">StockStart</div>
+            <div class="brand-tagline">Simple lessons for new investors</div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-pill">
+            <span>Beginner friendly</span>
+            Learn the core ideas before risking real money.
+          </div>
+
+          <h1 class="hero-title">
+            Understand the <span>stock market</span> in under 15 minutes.
+          </h1>
+          <p class="hero-subtitle">
+            This mini-guide walks you through what stocks are, how the market works,
+            the difference between investing and trading, and the biggest risks to watch out for.
+            No jargon, no hype.
+          </p>
+
+          <div class="hero-grid">
+            <div class="hero-points">
+              <div>
+                <div class="check">✓</div>
+                <div><strong>Plain-English explanations</strong> of shares, indices, diversification, and more.</div>
+              </div>
+              <div>
+                <div class="check">✓</div>
+                <div><strong>Step-by-step example</strong> of what happens when you buy a stock.</div>
+              </div>
+              <div>
+                <div class="check">✓</div>
+                <div><strong>Risk section</strong> so you know what can go wrong <em>before</em> you start.</div>
+              </div>
+            </div>
+
+            <aside class="hero-chart" aria-label="Stock market example chart">
+              <div class="hero-chart-header">
+                <div>
+                  <div class="hero-chart-title">Example: $1,000 over 20 years</div>
+                  <div style="font-size:0.72rem;color:var(--muted);">
+                    Just an illustration – not a prediction.
+                  </div>
+                </div>
+                <div class="hero-chart-pill">Compounding idea</div>
+              </div>
+
+              <div class="chart-bars">
+                <div class="chart-bar" style="height: 18%;"></div>
+                <div class="chart-bar" style="height: 26%;"></div>
+                <div class="chart-bar" style="height: 38%;"></div>
+                <div class="chart-bar" style="height: 52%;"></div>
+                <div class="chart-bar" style="height: 70%;"></div>
+                <div class="chart-bar" style="height: 100%;"></div>
+              </div>
+
+              <div class="chart-legend">
+                <span>Year 1 → 20</span>
+                <span>Value grows if returns compound.</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <!-- SECTION 1: WHAT IS A STOCK? -->
+        <section id="what-is-stock">
+          <div class="section-header">
+            <div class="section-kicker">Foundation</div>
+            <h2>What is a stock, really?</h2>
+          </div>
+          <p>
+            A <strong>stock</strong> (or share) is a tiny slice of ownership in a company.
+            If you own 1 share of a company that has 1,000 total shares, you own
+            <em>1/1,000th</em> of that business.
+          </p>
+
+          <div class="two-col">
+            <div>
+              <h3>Why companies issue stocks</h3>
+              <ul>
+                <li><strong>Raise money:</strong> to build products, hire people, expand.</li>
+                <li><strong>Share ownership:</strong> early investors and employees can sell shares.</li>
+                <li><strong>Public visibility:</strong> listing on an exchange increases trust and attention.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Why people buy stocks</h3>
+              <ul>
+                <li><strong>Growth:</strong> hoping the company becomes more valuable over time.</li>
+                <li><strong>Dividends:</strong> some companies share part of their profit with shareholders.</li>
+                <li><strong>Ownership:</strong> owning a piece of businesses you believe in.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="note">
+            <strong>Key idea:</strong> when you buy a stock, you’re buying a tiny piece of a real business,
+            not just a number on a screen.
+          </div>
+        </section>
+
+        <!-- SECTION 2: HOW THE MARKET WORKS -->
+        <section id="how-market-works">
+          <div class="section-header">
+            <div class="section-kicker">How it works</div>
+            <h2>Stock exchanges and prices</h2>
+          </div>
+          <p>
+            Stocks are traded on <strong>exchanges</strong> (like the NYSE or Nasdaq). Buyers and sellers
+            place orders through brokers, and the exchange matches them. The last price where a trade happened
+            becomes the current stock price.
+          </p>
+
+          <div class="two-col">
+            <div>
+              <h3>What moves prices?</h3>
+              <ul>
+                <li>Company results (revenue, profit, guidance).</li>
+                <li>News: new products, scandals, regulation.</li>
+                <li>Overall economy and interest rates.</li>
+                <li>Supply &amp; demand: more people wanting to buy than sell (or the opposite).</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Investing vs trading</h3>
+              <ul>
+                <li><strong>Investing:</strong> holding for years, focusing on business quality.</li>
+                <li><strong>Trading:</strong> buying and selling frequently, trying to profit from short-term moves.</li>
+                <li>Neither is “easy”. Both involve risk and can lose money.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="note">
+            <strong>Example:</strong> If good news comes out and lots of people want to buy a stock at once,
+            buyers may offer a higher price to get shares quickly. That pushes the market price up.
+          </div>
+        </section>
+
+        <!-- SECTION 3: KEY CONCEPTS -->
+        <section id="key-concepts">
+          <div class="section-header">
+            <div class="section-kicker">Core ideas</div>
+            <h2>Important stock market concepts</h2>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <h3>Market cap</h3>
+              <p>
+                <strong>Market capitalization</strong> is the total value of a company’s shares:
+              </p>
+              <p style="margin-top:0.25rem;font-size:0.86rem;">
+                <code>Market cap = share price × number of shares</code>
+              </p>
+              <ul>
+                <li><strong>Large-cap:</strong> big, established companies.</li>
+                <li><strong>Mid-cap:</strong> medium-sized, often still growing.</li>
+                <li><strong>Small-cap:</strong> smaller, often higher risk and higher potential reward.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Diversification</h3>
+              <p>
+                Diversification means <strong>not putting all your money in one company</strong> or
+                even one industry. The idea is that if one investment does badly, others might do better,
+                smoothing out your overall results.
+              </p>
+              <ul>
+                <li>Mix of sectors (tech, health, energy, etc.).</li>
+                <li>Mix of countries (home vs global markets).</li>
+                <li>Often done using index funds or ETFs.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="two-col" style="margin-top:0.9rem;">
+            <div>
+              <h3>Index funds &amp; ETFs</h3>
+              <p>
+                An <strong>index fund</strong> or <strong>ETF</strong> is a basket of many stocks you can buy in a
+                single trade. For example, an S&amp;P 500 fund holds shares of 500 large U.S. companies.
+              </p>
+              <ul>
+                <li>Instant diversification.</li>
+                <li>Often low fees compared with picking individual stocks.</li>
+                <li>Popular for long-term investing.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Time in the market</h3>
+              <p>
+                Many investors focus on <strong>time in the market</strong> instead of trying to
+                perfectly “time” every buy and sell. The longer you stay invested (and diversified),
+                the more chance returns can compound.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: RISKS -->
+        <section id="risks">
+          <div class="section-header">
+            <div class="section-kicker">Risk check</div>
+            <h2>What can go wrong?</h2>
+          </div>
+          <p>
+            The stock market can help grow wealth over the long term, but it’s never guaranteed.
+            Prices can fall sharply, and some companies fail completely.
+          </p>
+
+          <div class="two-col" style="margin-top:0.75rem;">
+            <div>
+              <h3>Main risks</h3>
+              <ul>
+                <li><strong>Market risk:</strong> overall market drops (recessions, crises).</li>
+                <li><strong>Company risk:</strong> bad management, competition, disruption.</li>
+                <li><strong>Liquidity risk:</strong> hard to sell a stock at the price you want.</li>
+                <li><strong>Behavior risk:</strong> panic-selling low, chasing hype high.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Simple safety habits</h3>
+              <ul>
+                <li>Only invest money you can leave alone for several years.</li>
+                <li>Avoid borrowing (using debt) just to buy stocks.</li>
+                <li>Be skeptical of “guaranteed” returns or hot tips.</li>
+                <li>Do your own research and consider professional advice.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="note">
+            <strong>Not financial advice:</strong> This page is for education only and
+            doesn’t tell you what to buy or sell. Talk to a qualified financial professional
+            before making big decisions.
+          </div>
+        </section>
+
+        <!-- SECTION 5: GLOSSARY -->
+        <section id="glossary">
+          <div class="section-header">
+            <div class="section-kicker">Quick glossary</div>
+            <h2>Common stock market terms</h2>
+          </div>
+          <p>Use this section as a mini dictionary while you read investing articles.</p>
+
+          <div class="glossary-grid">
+            <div class="term">
+              <div class="term-title">Ticker symbol</div>
+              <div class="term-body">
+                Short code for a stock on an exchange (for example: AAPL for Apple).
+              </div>
+            </div>
+            <div class="term">
+              <div class="term-title">Broker</div>
+              <div class="term-body">
+                Company or app you use to place buy and sell orders in the market.
+              </div>
+            </div>
+            <div class="term">
+              <div class="term-title">Bid / Ask</div>
+              <div class="term-body">
+                Bid = highest price someone will pay. Ask = lowest price someone will sell for.
+              </div>
+            </div>
+            <div class="term">
+              <div class="term-title">Dividend</div>
+              <div class="term-body">
+                Cash payment some companies share with shareholders from their profits.
+              </div>
+            </div>
+            <div class="term">
+              <div class="term-title">Volatility</div>
+              <div class="term-body">
+                How much and how quickly a price moves up and down over time.
+              </div>
+            </div>
+            <div class="term">
+              <div class="term-title">Portfolio</div>
+              <div class="term-body">
+                The total collection of investments you own (stocks, funds, etc.).
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: FAQ -->
+        <section id="faq">
+          <div class="section-header">
+            <div class="section-kicker">Next steps</div>
+            <h2>Frequently asked beginner questions</h2>
+          </div>
+
+          <details>
+            <summary>How much money do I need to start?</summary>
+            <p>
+              Many brokers let you start with very small amounts or even “fractional” shares.
+              What matters more is having a clear plan and not risking money you might need soon.
+            </p>
+          </details>
+
+          <details>
+            <summary>Is it better to pick stocks or buy index funds?</summary>
+            <p>
+              Picking individual stocks can offer higher potential reward but also higher risk
+              and more work. Index funds give instant diversification and are often used for
+              long-term, hands-off investing. There’s no one right answer for everyone.
+            </p>
+          </details>
+
+          <details>
+            <summary>Can I lose all my money in the stock market?</summary>
+            <p>
+              A single stock can go to zero if the company fails. A diversified basket
+              (for example, an index fund) is less likely to go to zero, but prices
+              can still fall a lot. Always understand the risks before investing.
+            </p>
+          </details>
+
+          <details>
+            <summary>What should I learn next?</summary>
+            <p>
+              Good next topics include: how to read a company’s basic financials, how
+              fees work, tax rules in your country, and how to build a simple diversified plan.
+            </p>
+          </details>
+        </section>
+      </main>
+
+      <footer>
+        <div>
+          © <span id="year"></span> StockStart · Educational content only, not investment advice.
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Update footer year automatically
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
